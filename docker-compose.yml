@@ -1,0 +1,11 @@
+services:
+  voice-care-triage:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=dev
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8000
+      - LOG_LEVEL=info
+    restart: unless-stopped

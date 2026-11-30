@@ -1,0 +1,174 @@
+{
+  "emergency_centers": [
+    {
+      "id": "E1",
+      "name": "All India Institute of Medical Sciences (AIIMS) Emergency",
+      "city": "New Delhi",
+      "area": "Ansari Nagar",
+      "landmark": "Near Safdarjung Hospital, Ring Road",
+      "type": "Government Hospital",
+      "wait_time_min": 15,
+      "contact": "+91-11-26588500",
+      "ambulance": "+91-11-26588500",
+      "specialties": ["Emergency Medicine", "Trauma", "Cardiology", "Pulmonology", "General Medicine"]
+    },
+    {
+      "id": "E2",
+      "name": "Fortis Memorial Research Institute Emergency",
+      "city": "Gurugram",
+      "area": "Sector 44",
+      "landmark": "Near Sahara Mall",
+      "type": "Private Hospital",
+      "wait_time_min": 20,
+      "contact": "+91-124-4962200",
+      "ambulance": "+91-124-4962200",
+      "specialties": ["Emergency Medicine", "Cardiology", "Pulmonology", "Neurology"]
+    },
+    {
+      "id": "E3",
+      "name": "Apollo Hospitals Emergency",
+      "city": "Chennai",
+      "area": "Greams Road",
+      "landmark": "Near Thousand Lights",
+      "type": "Private Hospital",
+      "wait_time_min": 18,
+      "contact": "+91-44-28293333",
+      "ambulance": "+91-44-28293333",
+      "specialties": ["Emergency Medicine", "Cardiology", "Pulmonology", "Trauma"]
+    },
+    {
+      "id": "E4",
+      "name": "Breach Candy Hospital Emergency",
+      "city": "Mumbai",
+      "area": "Breach Candy",
+      "landmark": "Near Bhulabhai Desai Road",
+      "type": "Private Hospital",
+      "wait_time_min": 25,
+      "contact": "+91-22-23667788",
+      "ambulance": "+91-22-23667788",
+      "specialties": ["Emergency Medicine", "Cardiology", "Pulmonology"]
+    },
+    {
+      "id": "E5",
+      "name": "Manipal Hospital Emergency",
+      "city": "Bangalore",
+      "area": "Old Airport Road",
+      "landmark": "Near HAL Airport",
+      "type": "Private Hospital",
+      "wait_time_min": 20,
+      "contact": "+91-80-33075500",
+      "ambulance": "+91-80-33075500",
+      "specialties": ["Emergency Medicine", "Trauma", "Cardiology", "Pulmonology"]
+    }
+  ],
+  "clinics": [
+    {
+      "id": "C1",
+      "name": "Apollo Clinic",
+      "city": "New Delhi",
+      "area": "Karol Bagh",
+      "landmark": "Near Karol Bagh Metro Station",
+      "specialty": "General Medicine",
+      "doctor": "Dr. Rajesh Kumar",
+      "wait_time_min": 30,
+      "contact": "+91-11-23456789",
+      "slots": ["10:00 AM", "11:00 AM", "2:00 PM", "4:00 PM"]
+    },
+    {
+      "id": "C2",
+      "name": "Fortis Clinic",
+      "city": "New Delhi",
+      "area": "Connaught Place",
+      "landmark": "Near Rajiv Chowk Metro Station",
+      "specialty": "Cardiology",
+      "doctor": "Dr. Anita Sharma",
+      "wait_time_min": 45,
+      "contact": "+91-11-23456790",
+      "slots": ["9:30 AM", "12:30 PM", "3:30 PM"]
+    },
+    {
+      "id": "C3",
+      "name": "Max Healthcare Clinic",
+      "city": "Gurugram",
+      "area": "Sector 29",
+      "landmark": "Near Leisure Valley Park",
+      "specialty": "Pulmonology",
+      "doctor": "Dr. Suresh Mehta",
+      "wait_time_min": 40,
+      "contact": "+91-124-2345678",
+      "slots": ["10:30 AM", "1:30 PM", "4:30 PM"]
+    },
+    {
+      "id": "C4",
+      "name": "Apollo Clinic",
+      "city": "Mumbai",
+      "area": "Andheri West",
+      "landmark": "Near Andheri Metro Station",
+      "specialty": "General Medicine",
+      "doctor": "Dr. Priya Desai",
+      "wait_time_min": 35,
+      "contact": "+91-22-23456789",
+      "slots": ["11:00 AM", "2:00 PM", "5:00 PM"]
+    },
+    {
+      "id": "C5",
+      "name": "Manipal Clinic",
+      "city": "Bangalore",
+      "area": "Indiranagar",
+      "landmark": "Near 100 Feet Road",
+      "specialty": "General Medicine",
+      "doctor": "Dr. Ravi Shankar",
+      "wait_time_min": 25,
+      "contact": "+91-80-23456789",
+      "slots": ["9:00 AM", "12:00 PM", "3:00 PM", "5:30 PM"]
+    },
+    {
+      "id": "C6",
+      "name": "Apollo Clinic",
+      "city": "Chennai",
+      "area": "T Nagar",
+      "landmark": "Near Pondy Bazaar",
+      "specialty": "General Medicine",
+      "doctor": "Dr. Lakshmi Narayan",
+      "wait_time_min": 30,
+      "contact": "+91-44-23456789",
+      "slots": ["10:00 AM", "1:00 PM", "4:00 PM"]
+    },
+    {
+      "id": "C7",
+      "name": "Fortis Clinic",
+      "city": "Kolkata",
+      "area": "Salt Lake",
+      "landmark": "Near City Centre",
+      "specialty": "General Medicine",
+      "doctor": "Dr. Amit Basu",
+      "wait_time_min": 40,
+      "contact": "+91-33-23456789",
+      "slots": ["10:30 AM", "1:30 PM", "4:30 PM"]
+    },
+    {
+      "id": "C8",
+      "name": "Apollo Clinic",
+      "city": "Hyderabad",
+      "area": "Jubilee Hills",
+      "landmark": "Near Road No. 36",
+      "specialty": "General Medicine",
+      "doctor": "Dr. Krishna Reddy",
+      "wait_time_min": 30,
+      "contact": "+91-40-23456789",
+      "slots": ["11:00 AM", "2:00 PM", "5:00 PM"]
+    },
+    {
+      "id": "C9",
+      "name": "Manipal Clinic",
+      "city": "Pune",
+      "area": "Koregaon Park",
+      "landmark": "Near German Bakery",
+      "specialty": "General Medicine",
+      "doctor": "Dr. Neha Joshi",
+      "wait_time_min": 35,
+      "contact": "+91-20-23456789",
+      "slots": ["9:30 AM", "12:30 PM", "3:30 PM"]
+    }
+  ]
+}

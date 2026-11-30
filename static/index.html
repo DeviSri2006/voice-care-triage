@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voice Care Triage</title>
+  <style>
+    :root { --bg:#0b1021; --panel:#131a33; --accent:#22d3ee; --text:#e2e8f0; --muted:#94a3b8; --danger:#f87171; --ok:#4ade80; --border:#25304a; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; min-height:100vh; padding:24px; }
+    .wrap { max-width:720px; margin:0 auto; }
+    header { display:flex; align-items:center; gap:12px; margin-bottom:24px; }
+    .brand { width:40px; height:40px; border-radius:10px; background:var(--accent); display:grid; place-items:center; color:#002233; font-weight:800; font-size:18px; }
+    h1 { font-size:22px; letter-spacing:-0.2px; }
+    h1 span { color:var(--accent); }
+    p.sub { color:var(--muted); font-size:14px; margin-top:4px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:20px; margin-bottom:20px; }
+    .card h2 { font-size:15px; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent); margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+    .btn { appearance:none; border:1px solid var(--border); background:var(--panel); color:var(--text); padding:10px 16px; border-radius:10px; font-size:14px; cursor:pointer; transition:all 0.15s; }
+    .btn:hover { border-color:var(--accent); }
+    .btn:active { transform:translateY(1px); }
+    .btn.primary { background:var(--accent); color:#002233; font-weight:700; border-color:var(--accent); }
+    .btn.primary:hover { background:#4adef5; }
+    .btn.danger { background:#b91c1c; border-color:#b91c1c; color:#fff; }
+    .btn.danger:hover { background:var(--danger); }
+    .btn.full { width:100%; }
+    .btn.secondary-outline { background:transparent; border-color:var(--accent); color:var(--accent); }
+    .row { display:grid; grid-template-columns:1fr; gap:12px; }
+    .badge { display:inline-flex; align-items:center; gap:6px; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:700; }
+    .badge-danger { background:rgba(248,113,113,0.15); color:var(--danger); border:1px solid rgba(248,113,113,0.35); }
+    .badge-ok { background:rgba(74,222,128,0.15); color:var(--ok); border:1px solid rgba(74,222,128,0.35); }
+    .badge-info { background:rgba(34,211,238,0.15); color:var(--accent); border:1px solid rgba(34,211,238,0.35); }
+    .microphone { width:76px; height:76px; border-radius:50%; border:3px solid var(--border); background:#0d1428; display:grid; place-items:center; cursor:pointer; margin:0 auto 12px; transition:border-color 0.2s, box-shadow 0.2s; position:relative; }
+    .microphone.listening { border-color:var(--accent); box-shadow:0 0 24px rgba(34,211,238,0.25); }
+    .mic-dot { width:10px; height:10px; border-radius:50%; background:var(--danger); opacity:0; transition:opacity 0.2s; }
+    .microphone.listening .mic-dot { opacity:1; animation:pulse 1.4s infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1);opacity:.8} 50%{transform:scale(1.25);opacity:.4} }
+    .mic-label { display:block; font-size:12px; color:var(--muted); text-align:center; margin-bottom:10px; }
+    textarea { width:100%; background:#0d1428; border:1px solid var(--border); border-radius:10px; color:var(--text); padding:10px 12px; font-size:15px; resize:vertical; min-height:80px; }
+    textarea:focus { outline:2px solid var(--accent); border-color:transparent; }
+    .hint { font-size:12px; color:var(--muted); margin-top:6px; margin-bottom:10px; }
+    .status-grid { display:grid; grid-template-columns:1fr; gap:10px; }
+    @media (min-width:560px) { .status-grid { grid-template-columns:1fr 1fr; } }
+    .stat { background:#0d1428; border:1px solid var(--border); border-radius:10px; padding:12px; }
+    .stat .k { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; display:block; }
+    .stat .v { font-size:14px; margin-top:4px; display:block; }
+    .conversation { border:1px solid var(--border); border-radius:12px; background:#0d1428; height:240px; overflow:auto; padding:12px; margin-bottom:12px; display:flex; flex-direction:column; gap:8px; }
+    .msg { padding:8px 10px; border-radius:10px; font-size:14px; max-width:85%; line-height:1.45; }
+    .msg.bot { background:var(--panel); border:1px solid var(--border); align-self:flex-start; border-bottom-left-radius:2px; }
+    .msg.user { background:var(--accent); color:#002233; align-self:flex-end; border-bottom-right-radius:2px; }
+    .msg.system { font-size:12px; color:var(--muted); align-self:center; max-width:100%; text-align:center; }
+    .summary .kv { font-size:13px; color:var(--muted); margin-bottom:4px; }
+    .summary .kv b { color:var(--text); }
+    .cta { margin-top:10px; }
+    .toggle-row { display:flex; align-items:center; gap:10px; margin-top:8px; margin-bottom:10px; }
+    input[type="checkbox"] { accent-color:var(--accent); }
+    .footer { color:var(--muted); font-size:12px; text-align:center; margin-top:24px; }
+    .hidden { display:none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">VC</div>
+      <div>
+        <h1>Voice Care <span>Triage</span></h1>
+        <p class="sub">Voice-first healthcare emergency triage &amp; appointment assistant</p>
+      </div>
+    </header>
+
+    <!-- Call trigger -->
+    <div class="card">
+      <div class="row">
+        <div>
+          <span class="mic-label">Tap to speak (or type below)</span>
+          <div class="microphone" id="mic" role="button" aria-label="Start voice input" tabindex="0">
+            <div class="mic-dot" aria-hidden="true"></div>
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="toggle-row">
+        <input type="checkbox" id="lowConf" />
+        <label for="lowConf" style="font-size:13px;color:var(--muted);cursor:pointer;">Simulate low confidence / noise (testing edge cases)</label>
+      </div>
+      <textarea id="textInput" placeholder="Type or paste what you'd say... e.g. Meri maa ko saans lene mein takleef hai, jaldi madad bhejiye"></textarea>
+      <div class="hint">Press Enter to send (Shift+Enter for newline)</div>
+      <button class="btn primary full" id="sendBtn">Send</button>
+      <button class="btn secondary-outline full" id="resetBtn" style="margin-top:8px;">New call</button>
+    </div>
+
+    <!-- Live status card -->
+    <div class="card">
+      <h2><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Live status</h2>
+      <div class="status-grid">
+        <div class="stat"><span class="k">State</span><span class="v" id="statusState">-</span></div>
+        <div class="stat"><span class="k">Language</span><span class="v" id="statusLang">-</span></div>
+        <div class="stat"><span class="k">Symptoms</span><span class="v" id="statusSymptoms">-</span></div>
+        <div class="stat"><span class="k">Location</span><span class="v" id="statusLoc">-</span></div>
+        <div class="stat"><span class="k">Booking / Dispatch</span><span class="v" id="statusAction">-</span></div>
+        <div class="stat"><span class="k">Emergency</span><span class="v badge badge-info" id="statusEmerg">No</span></div>
+      </div>
+    </div>
+
+    <!-- Conversation -->
+    <div class="card">
+      <h2><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Conversation</h2>
+      <div class="conversation" id="conversation">
+        <div class="msg system">Welcome. Start a new call to begin.</div>
+      </div>
+    </div>
+
+    <!-- Post-call summary -->
+    <div class="card summary hidden" id="summaryPanel">
+      <h2><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg> Post-call summary</h2>
+      <div class="kv"><b>Session:</b> <span id="sumSession">-</span></div>
+      <div class="kv"><b>Language:</b> <span id="sumLang">-</span></div>
+      <div class="kv"><b>Symptoms:</b> <span id="sumSymptoms">-</span></div>
+      <div class="kv"><b>Emergency:</b> <span id="sumEmerg">-</span></div>
+      <div class="kv"><b>Location:</b> <span id="sumLoc">-</span></div>
+      <div class="kv"><b>Action:</b> <span id="sumAction">-</span></div>
+      <div class="kv"><b>Message:</b> <span id="sumMessage">-</span></div>
+      <div class="cta">
+        <button class="btn danger full" id="copyMobile">Copy mobile summary</button>
+        <button class="btn primary full" id="copyEmail" style="margin-top:8px;">Copy email summary</button>
+      </div>
+    </div>
+
+    <div class="footer">Voice Care Triage &middot; Round 2 Prototype &middot; No external API keys required</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
